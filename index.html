@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- =========================================================
+       【編集ポイント1】ブラウザのタブに表示されるサイトタイトル
+       ========================================================= -->
+  <title>Kabuto Suzuki | Game Developer Portfolio</title>
+
+  <!-- Google Fonts（欧文: Inter / 日本語: Noto Sans JP） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind のカスタム設定（CSS変数とフォントを紐付け） -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            accent: 'var(--accent-color)',
+            'accent-hover': 'var(--accent-hover)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       【編集ポイント2】アクセントカラーのカスタマイズ
+       ここを書き換えるだけで、サイト全体の差し色が一括で変わります！
+       おすすめ例：
+       - シアン系（現在）: #38bdf8 / ホバー: #0ea5e9
+       - エメラルド系   : #34d399 / ホバー: #10b981
+       - パープル系     : #a78bfa / ホバー: #8b5cf6
+       - オレンジ系     : #fb923c / ホバー: #f97316
+       ========================================================= */
+    :root {
+      --accent-color: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #e2e8f0;
+    }
+
+    /* 背景のほのかなアクセント光彩 */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 65%);
+    }
+
+    /* モーダル表示時のスムーズなアニメーション */
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* スクロールバーのカスタマイズ（ダークテーマ用） */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272e3f;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b455e;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent/30 selection:text-white">
+
+  <!-- =========================================================
+       1. ヘッダー（ナビゲーションバー）
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#0b0e14]/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 【編集ポイント3】ロゴ・クリエイター名 -->
+      <a href="#" class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2 hover:opacity-90 transition">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block shadow-[0_0_10px_var(--accent-color)]"></span>
+        <span>Kabuto Suzuki</span>
+      </a>
+
+      <!-- PC用ナビゲーション -->
+      <nav class="hidden sm:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-accent transition-colors">ABOUT</a>
+        <a href="#works" class="hover:text-accent transition-colors">WORKS</a>
+      </nav>
+
+      <!-- スマホ用メニューボタン -->
+      <button id="mobile-menu-btn" class="sm:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="メニューを開く">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- スマホ用ドロップダウンメニュー -->
+    <div id="mobile-menu" class="hidden sm:hidden bg-[#111520] border-b border-slate-800 px-4 py-3 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-accent font-medium">ABOUT</a>
+      <a href="#works" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-accent font-medium">WORKS</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. ヒーローセクション（ファーストビュー）
+       ========================================================= -->
+  <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 hero-glow overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <!-- 【編集ポイント4】肩書きバッジ -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs sm:text-sm font-medium text-accent mb-6">
+          <span>Game Programmer</span>
+        </div>
+
+        <!-- 【編集ポイント5】名前・メイン見出し -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          鈴木　兜士
+          <span class="block text-xl sm:text-2xl font-semibold text-slate-400 mt-2">Kabuto Suzuki</span>
+        </h1>
+
+        <!-- 【編集ポイント6】3行程度の簡潔な自己紹介（※ご自身の言葉に合わせて自由に調整してください） -->
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-9 max-w-2xl">
+          Unity / C#を中心に、個人制作やゲームジャムでのチーム開発を通じてゲームを制作しています。<br class="hidden sm:inline">
+          遊びやすさと安定した挙動を意識したプログラム設計・実装に取り組んでいます。
+        </p>
+
+        <!-- 【編集ポイント7】外部リンクボタン（URLを自分のアカウントに変更してください） -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+          <!-- unityroom リンク -->
+          <a href="https://unityroom.com/users/2nmptya7e0h3rz4og1ls" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-accent text-slate-950 font-bold text-sm hover:bg-accent-hover transition-all shadow-lg shadow-accent/15 hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+            </svg>
+            <span>unityroom で遊ぶ</span>
+          </a>
+
+          <!-- GitHub リンク -->
+          <a href="https://github.com/k-0805" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-white font-semibold text-sm hover:border-slate-500 hover:bg-slate-800 transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <!-- 【編集ポイント8】連絡用メールアドレス（クリックでメール起動 / コピーボタン付き） -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-sm">
+          <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <a id="contact-email" href="mailto:sba25g10007@edu.sba.ac.jp" class="font-mono text-slate-300 hover:text-white transition-colors">
+            sba25g10007@edu.sba.ac.jp
+          </a>
+          <button id="copy-email-btn" type="button"
+                  class="ml-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition flex items-center gap-1"
+                  aria-label="メールアドレスをコピー">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span>コピー</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. スキル・プロフィールセクション（ABOUT / SKILLS）
+       ========================================================= -->
+  <section id="about" class="py-20 border-t border-slate-800/80 bg-[#0e121b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <p class="text-accent text-xs font-bold tracking-widest uppercase mb-2">Profile &amp; Skills</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">ABOUT</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- 左側：プロフィール文・基本情報 -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- 【編集ポイント9】基本プロフィール（学校名・プログラミング歴など） -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-[#131824] border border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <span class="w-1 h-4 rounded-full bg-accent"></span>
+              基本プロフィール
+            </h3>
+            <dl class="space-y-3 text-sm">
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-medium shrink-0">所属・学校名</dt>
+                <dd class="text-slate-200 font-semibold sm:text-right">札幌デザイン＆テクノロジー専門学校<br>デジタルテクノロジー科<br>ゲームプログラマー専攻<br>（2028年3月卒業予定）</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-medium shrink-0">希望職種</dt>
+                <dd class="text-slate-200 font-semibold sm:text-right">ゲームプログラマー</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-slate-800/80">
+                <dt class="text-slate-400 font-medium shrink-0">プログラミング歴</dt>
+                <dd class="text-slate-200 font-semibold sm:text-right">約2年（2025年4月〜）</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="text-slate-400 font-medium shrink-0">制作経験</dt>
+                <dd class="text-slate-200 font-semibold sm:text-right">個人制作・チーム制作（ゲームジャム等）</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 【編集ポイント9-2】詳しい自己紹介や経歴 -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-[#131824] border border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
+              <span class="w-1 h-4 rounded-full bg-accent"></span>
+              制作スタンス
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              専門学校でゲーム制作の技術を学びながら、個人およびチームでのゲーム制作に取り組んでいます。
+            </p>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              SAPPOROゲームキャンプや学内3dayゲームジャムへの参加や、GitHubを用いたチーム開発の経験があります。
+            </p>
+            <!-- （任意）今後特に伸ばしたい分野（インゲーム挙動、UI/UX、ツール開発など）を1行足すのもおすすめです -->
+          </div>
+        </div>
+
+        <!-- 右側：スキル・ツール一覧 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 【編集ポイント10】各スキルのレベル感や「できること」をご自身の実績に合わせて書き換えてください -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-[#131824] border border-slate-800 space-y-6">
+            
+            <!-- カテゴリー1：ゲームエンジン -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Game Engines</h3>
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-[#0c1018] border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <span class="text-white font-bold text-sm whitespace-nowrap">Unity</span>
+                    <span class="px-2 py-0.5 rounded bg-accent/15 border border-accent/30 text-[11px] font-semibold text-accent whitespace-nowrap">メインで使用</span>
+                  </div>
+                  <p class="text-xs text-slate-400 sm:text-right leading-relaxed">2D / 3Dゲームの進行管理、UI配置、物理挙動・カメラ制御の実装</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- カテゴリー2：プログラミング言語 -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Languages</h3>
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-[#0c1018] border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <span class="text-white font-bold text-sm whitespace-nowrap">C#</span>
+                    <span class="px-2 py-0.5 rounded bg-accent/15 border border-accent/30 text-[11px] font-semibold text-accent whitespace-nowrap">メインで使用</span>
+                  </div>
+                  <p class="text-xs text-slate-400 sm:text-right leading-relaxed">Unity上でのゲームロジック、スコア管理、衝突・生成処理の実装</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#0c1018] border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <span class="text-white font-bold text-sm whitespace-nowrap">C++</span>
+                    <!-- 【ご自身で編集】実際の習熟度や学習内容に合わせて書き換えてください -->
+                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 whitespace-nowrap">学習中</span>
+                  </div>
+                  <p class="text-xs text-slate-400 sm:text-right leading-relaxed">授業を中心に基礎文法・オブジェクト指向を学習中</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- カテゴリー3：開発・制作ツール -->
+            <div>
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Tools &amp; Others</h3>
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-xl bg-[#0c1018] border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <span class="text-white font-bold text-sm whitespace-nowrap">Git / GitHub</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 whitespace-nowrap">チーム開発で使用</span>
+                  </div>
+                  <p class="text-xs text-slate-400 sm:text-right leading-relaxed">チーム制作でのバージョン管理・ソースコード共有の経験あり</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#0c1018] border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <span class="text-white font-bold text-sm whitespace-nowrap">Blender</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 whitespace-nowrap">基礎レベル</span>
+                  </div>
+                  <p class="text-xs text-slate-400 sm:text-right leading-relaxed">ゲーム内で使用するシンプルな3Dモデルの制作・Unityへの導入</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. 作品一覧セクション（WORKS）
+       ※作品の中身は下部の <script> 内にある PROJECTS データで管理しています
+       ========================================================= -->
+  <section id="works" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- セクション見出し＆フィルター -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-accent text-xs font-bold tracking-widest uppercase mb-2">Portfolio</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">WORKS</h2>
+          <p class="text-slate-400 text-sm mt-2">カードをクリックするとプレイ動画・こだわりポイントなどの詳細が開きます。</p>
+        </div>
+
+        <!-- 絞り込みフィルターボタン（JSで自動連携） -->
+        <div id="filter-buttons" class="flex flex-wrap gap-2">
+          <button data-filter="ALL" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-accent text-slate-950">
+            すべて
+          </button>
+          <button data-filter="2D" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white">
+            2D
+          </button>
+          <button data-filter="3D" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white">
+            3D
+          </button>
+          <button data-filter="Unity" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white">
+            Unity
+          </button>
+        </div>
+      </div>
+
+      <!-- 作品カードグリッド（JavaScriptで自動生成されます） -->
+      <!-- ※現在2作品のため2列表示にしています。3作品以上に増えたら lg:grid-cols-3 を追加してください -->
+      <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- JSによりここにカードが挿入されます -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. フッター（コピーライト・連絡先リンク）
+       ========================================================= -->
+  <footer class="py-10 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <!-- 【編集ポイント11】コピーライトの年と名前 -->
+      <p>&copy; 2026 Kabuto Suzuki. All Rights Reserved.</p>
+
+      <!-- フッターの連絡先・外部リンク -->
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="mailto:sba25g10007@edu.sba.ac.jp" class="font-mono hover:text-accent transition-colors">
+          sba25g10007@edu.sba.ac.jp
+        </a>
+        <a href="https://unityroom.com/users/2nmptya7e0h3rz4og1ls" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          unityroom
+        </a>
+        <a href="https://github.com/k-0805" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       6. 作品詳細モーダル（カードクリックで表示）
+       ========================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+    <!-- 背景クリックで閉じるための領域 -->
+    <div id="modal-backdrop" class="fixed inset-0"></div>
+
+    <!-- モーダル本体 -->
+    <div id="modal-content" class="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111520] border border-slate-700/80 shadow-2xl modal-enter my-auto">
+      
+      <!-- モーダル上部ヘッダー（固定） -->
+      <div class="sticky top-0 z-20 flex items-start justify-between gap-4 p-5 sm:p-6 bg-[#111520]/95 backdrop-blur-md border-b border-slate-800">
+        <div>
+          <div id="modal-tags" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></h3>
+          <p id="modal-catchphrase" class="text-sm text-accent font-medium mt-1"></p>
+        </div>
+        <button id="modal-close-btn" class="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-700 transition shrink-0" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- モーダル中身 -->
+      <div class="p-5 sm:p-7 space-y-8">
+        
+        <!-- プレイ動画／GIFの16:9枠 -->
+        <div>
+          <div id="modal-media-container" class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-800">
+            <!-- JSでプレースホルダーまたは動画/GIFが挿入されます -->
+          </div>
+        </div>
+
+        <!-- 基本情報＆アクションボタン -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-5 rounded-xl bg-[#0c1018] border border-slate-800/90">
+          <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div>
+              <span class="block text-xs font-bold text-slate-500 uppercase mb-1">制作期間</span>
+              <span id="modal-period" class="text-slate-200 font-medium"></span>
+            </div>
+            <div>
+              <span class="block text-xs font-bold text-slate-500 uppercase mb-1">使用エンジン・技術</span>
+              <span id="modal-engine" class="text-slate-200 font-medium"></span>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="block text-xs font-bold text-slate-500 uppercase mb-1">制作人数 / 担当パート</span>
+              <span id="modal-role" class="text-slate-200 font-medium"></span>
+            </div>
+          </div>
+
+          <!-- 遊べるURL・GitHubボタン -->
+          <div class="flex flex-col justify-center gap-2.5">
+            <a id="modal-play-url" href="#" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-accent text-slate-950 font-bold text-sm text-center hover:bg-accent-hover transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>unityroom で遊ぶ</span>
+            </a>
+            <a id="modal-github-url" href="#" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold text-sm text-center hover:bg-slate-700 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span>GitHubを見る</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 概要 -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-2.5 flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-accent"></span>
+            ゲーム概要
+          </h4>
+          <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- 工夫した点・こだわった点（2〜3項目） -->
+        <div>
+          <h4 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-accent"></span>
+            工夫した点・こだわった点
+          </h4>
+          <div id="modal-highlights" class="space-y-5">
+            <!-- JSで項目が挿入されます -->
+          </div>
+        </div>
+
+        <!-- プログラム設計・技術面のポイント（プログラマー向けアピール欄） -->
+        <div id="modal-tech-section">
+          <h4 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-accent"></span>
+            プログラム設計・技術面のポイント
+          </h4>
+          <div id="modal-tech-points" class="space-y-4">
+            <!-- JSで技術ポイントが挿入されます -->
+          </div>
+        </div>
+
+        <!-- 制作の感想・振り返り -->
+        <div id="modal-reflection-section">
+          <h4 class="text-base font-bold text-white mb-2.5 flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-accent"></span>
+            制作の感想・振り返り
+          </h4>
+          <div class="p-4 sm:p-5 rounded-xl bg-[#0c1018] border border-slate-800/90">
+            <p id="modal-reflection" class="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知（メールアドレスコピー時に表示） -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-slate-800 border border-accent/50 text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none translate-y-2 transition-all duration-300">
+    メールアドレスをコピーしました！
+  </div>
+
+  <!-- =========================================================
+       JavaScript（作品データ管理・フィルター・モーダル制御）
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       【最重要・編集ポイント】作品データ一覧（PROJECTS）
+       ここの文字やURLを書き換えるだけで、一覧カードと詳細モーダルが自動で更新されます！
+       作品を増やしたい場合は { ... } のブロックをコピーして追加してください。
+       ※ highlights と techPoints の各項目では、
+          ・画像1枚の場合：imgUrl: "./images/xxx.png", imgCaption: "説明文"
+          ・画像2枚などを横並びにする場合：
+            images: [
+              { url: "./images/a.png", caption: "説明1" },
+              { url: "./images/b.png", caption: "説明2" }
+            ]
+       ========================================================= */
+    const PROJECTS = [
+      {
+        id: "AIsecretary",
+        title: "AI秘書<br>〜ワンクリックカンパニー〜",
+        catchphrase: "秘書のアドバイスを見極めて会社を動かす、ターン制経営シミュレーションゲーム",
+        // フィルターボタン（2D / 3D / Unity など）と一致するタグを入れてください
+        tags: ["2D", "Unity", "シミュレーション"],
+        // サムネイル画像（images フォルダに配置）
+        thumbnailImg: "./images/aisecretary-thumb.png",
+        themeGradient: "from-violet-900/80 via-slate-900 to-fuchsia-950",
+        accentBadge: "2D SIMULATION",
+        // 詳細モーダル用の基本情報
+        period: "2026年8月（3日間）",
+        engine: "Unity 6000.4.4f1 / C#",
+        role: "6人チーム制作（メインシーン担当：ゲーム進行・スコア管理・UI配置）",
+        playUrl: "https://unityroom.com/games/techc-teamf/",
+        githubUrl: "https://github.com/k-0805/AI/tree/main",
+        // 動画・GIFのURL（空文字の場合はプレースホルダーを表示）
+        mediaUrl: "https://www.youtube.com/embed/oDIQqjuKFkE",
+        description: "秘書のアドバイスを基に取引先を選び、規定ターン内にいくら稼ぐかに挑む経営シミュレーションゲームです。一周3ターンで遊びやすいカジュアルなゲームを目指しました。",
+        // 工夫した点・こだわった点（2〜3個がおすすめ）
+        highlights: [
+          {
+            title: "1. 掲示されたテーマに沿ったゲーム性",
+            detail: "学内ゲームジャムのテーマ「これからの時代に人はAIとどう付き合うか？」をもとに制作しました。<br>提示された情報を鵜呑みにせず、プレイヤー自身が判断することを重視しています。<br>また、制作前の講義で話題に挙がった「短時間で繰り返し遊べるゲーム」という要素も取り入れました。",
+            imgUrl: "",
+            imgCaption: ""
+          },
+          {
+            title: "2. スコアによって分岐するエンディング",
+            detail: "最終スコアに応じて、グッド・ノーマル・バッドの3種類のエンディングに分岐する仕組みを実装しました。<br>より良いエンディングを目指したくなるようにすることで、繰り返し遊ぶ動機につなげています。",
+            // 画像3枚をPCでは横3列・スマホでは縦並びで表示します
+            images: [
+              {
+                url: "./images/aisecretary-end-good.png",
+                caption: "グッドエンディング（総利益：3億1377万円）"
+              },
+              {
+                url: "./images/aisecretary-end-normal.png",
+                caption: "ノーマルエンディング（総利益：1億5180万円）"
+              },
+              {
+                url: "./images/aisecretary-end-bad.png",
+                caption: "バッドエンディング（総利益：8900万円）"
+              }
+            ]
+          }
+        ],
+        // プログラマー目線の実装・設計ポイント（空配列 [] にすると欄ごと非表示になります）
+        techPoints: [
+          {
+            title: "データとUIの分離による拡張性の向上",
+            keywords: ["責務分離"],
+            detail: "企業情報を管理するCompanyDataと、画面表示を担当するCompanyCardを分離して設計しました。企業データをカードUIに渡して表示内容を更新することで、企業ごとに専用UIを作る必要がない構成にしています。これにより、企業の追加や情報の変更にも、表示処理を大きく修正せずに対応できるようにしました。",
+            imgUrl: "",
+            imgCaption: ""
+          },
+          {
+            title: "企業データに連動した秘書のリアクション制御",
+            keywords: ["状態管理", "UI連携"],
+            detail: "企業カードにカーソルを合わせると、設定された企業情報に応じて秘書の表情とコメントが変化する仕組みを実装しました。カードの入力処理、表情制御、メッセージ表示を別々のクラスで管理し、連携させています。また、ゲームの進行状態に応じて入力を制限し、演出中の意図しない操作を防止しました。",
+            images: [
+              {
+                url: "./images/aisecretary-facial-B.png",
+                caption: "評価「おすすめ」企業選択時（前向きな表情と推奨コメント）"
+              },
+              {
+                url: "./images/aisecretary-facial-A.png",
+                caption: "評価「警戒」企業選択時（不安な表情と注意喚起コメント）"
+              }
+            ]
+          },
+          {
+            title: "イベントを利用したゲーム進行管理",
+            keywords: ["イベント駆動", "疎結合"],
+            detail: "ターン進行を担当するTurnManagerと、画面表示を担当するCompanySelectionViewを分離して設計しました。ターン変更やゲーム終了をイベントで通知することで、ゲーム進行とUI更新の依存関係を抑えています。これにより、進行処理の仕様変更やUIの追加に対応しやすい構成にしました。",
+            imgUrl: "",
+            imgCaption: ""
+          }
+        ],
+        // 制作の感想・振り返り（空文字 "" にするとこの欄は非表示になります）
+        reflection: "3日間という限られた制作期間の中で、6人チームで仕様のすり合わせから実装までやり切れたことが大きな経験になりました。メインシーンの進行管理を担当したことで、他メンバーが作ったUIや素材とスムーズに連携させる設計の大切さを実感しました。"
+      },
+      {
+        id: "suika3D",
+        title: "スイカ3D",
+        catchphrase: "定番の落ちもの合体パズルを3D空間に拡張した、ちょっと上級者向けのパズルゲーム",
+        tags: ["3D", "Unity", "パズル"],
+        // サムネイル画像（images フォルダに配置）
+        thumbnailImg: "./images/suika3d-thumb.png",
+        themeGradient: "from-cyan-900/80 via-slate-900 to-indigo-950",
+        accentBadge: "3D PUZZLE",
+        period: "2026年9月〜11月（約3ヶ月）",
+        engine: "Unity 6000.6.3f1 / C# / Blender",
+        role: "個人制作（企画・プログラム・レベルデザイン・演出・3Dモデル制作）",
+        // unityroom 公開後にURLを入れるとモーダルの「unityroom で遊ぶ」ボタンが自動で表示されます
+        playUrl: "https://unityroom.com/games/suika3d",
+        githubUrl: "https://github.com/k-0805/Suika3D-Scripts",
+        mediaUrl: "https://www.youtube.com/embed/QD1y0MczIak",
+        description: "定番の落ちもの合体パズルを3D空間に進化させたゲームです。入れ物がボウルになったことでフルーツの配置が複雑になり、より頭を使うゲームになりました。",
+        highlights: [
+          {
+            title: "1. ゲームを快適に進めるためのカメラワーク",
+            detail: "3D空間ではフルーツの奥行きや重なりを把握しづらいため、上下左右に回転できるカメラを実装しました。さまざまな角度から配置を確認できるようにし、透明なボウルと組み合わせることで視認性を向上させています。これにより、3Dならではの立体的な配置を考えやすくしました。",
+            // 画像ファイル名を英語小文字に変更し、このHTMLと同じ階層の images/ フォルダに入れると2枚横並びで表示されます
+            images: [
+              {
+                url: "./images/suika3d-camera-top.png",
+                caption: "上からの視点（落とし場所・水平位置の確認）"
+              },
+              {
+                url: "./images/suika3d-camera-side.png",
+                caption: "斜め横からの視点（高さ・奥行きの確認）"
+              }
+            ]
+          },
+          {
+            title: "2. スムーズにゲームに移行するスタート演出",
+            detail: "タイトル画面とゲーム画面を同一シーン内で管理し、シーン切り替えによるロードを発生させずにゲームを開始できるようにしました。また、待機中やゲーム開始時の演出を工夫し、ゲームの雰囲気を損なわずにプレイへ移行できるようにしています。",
+            imgUrl: "",
+            imgCaption: ""
+          }
+        ],
+        // プログラマー目線の実装・設計ポイント
+        techPoints: [
+          {
+            title: "フルーツ生成処理の分離",
+            keywords: ["Queue", "Coroutine", "責務分離"],
+            detail: "フルーツの抽選と生成を別々のクラスに分離し、それぞれの役割を明確にしました。抽選にはQueueを使用し、次に出現するフルーツを管理しています。また、Coroutineで生成間隔を制御し、連続入力による不具合を防止しています。",
+            // 画像を入れるなら「Inspectorで確率調整している画面」または「抽選→生成の図」1枚がおすすめです
+            imgUrl: "", // 例: "./images/suika3d-inspector.png"
+            imgCaption: "" // 例: "Inspector上で出現確率を調整できる設定画面"
+          },
+          {
+            title: "3D物理演算を利用したフルーツの合成処理",
+            keywords: ["Physics", "Prefab管理", "状態管理"],
+            detail: "フルーツの種類をレベルで管理し、同じレベル同士が衝突すると合成される仕組みを実装しました。合成後のPrefabを各フルーツに設定することで、種類ごとの条件分岐を不要にし、新しいフルーツを追加しやすい構成にしています。また、合成中の状態を管理して二重合成を防止し、Colliderを球形に統一することで物理挙動の安定化を図りました。",
+            images: [
+              {
+                url: "./images/suika3d-prefab-apple.png",
+                caption: "apple（Level 5）：Next Ball Prefab に pear を指定し、Sphere Collider で挙動を統一"
+              },
+              {
+                url: "./images/suika3d-prefab-pear.png",
+                caption: "pear（Level 6）：Next Ball Prefab に peach を指定（スケール・質量も段階的に調整）"
+              }
+            ]
+          }
+        ],
+        reflection: "2Dの落ちものパズルを3D化するうえで、フルーツの奥行きや位置関係を把握しやすくすることが大きな課題でした。カメラの回転機能や透明なボウルの調整を重ね、視認性と3Dならではの立体感の両立を目指しました。今後はエフェクトやサウンド面をさらに充実させたいと考えています。"
+      }
+    ];
+
+    // =========================================================
+    // DOM要素の取得
+    // =========================================================
+    const worksGrid = document.getElementById("works-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("project-modal");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+    const copyEmailBtn = document.getElementById("copy-email-btn");
+    const contactEmailEl = document.getElementById("contact-email");
+    const toast = document.getElementById("toast");
+
+    let currentFilter = "ALL";
+    let toastTimer = null;
+
+    // タイトルに含まれる <br> を属性値用にスペースへ置換するヘルパー関数
+    function stripHtmlBreaks(text) {
+      return text.replace(/<br\s*\/?>/gi, " ");
+    }
+
+    // HTML属性値用の簡易エスケープ
+    function escapeAttr(text) {
+      return String(text || "").replace(/"/g, "&quot;");
+    }
+
+    // 各項目（工夫した点 / 技術ポイント）の画像・キャプション描画ヘルパー
+    // ・複数画像（横並び比較など）: item.images = [{ url: "...", caption: "..." }, ...]
+    //   2枚ならPCで横2列、3枚以上ならPCで横3列（スマホは縦並び）に自動調整
+    // ・単一画像（従来形式）: item.imgUrl / item.imgCaption
+    function renderItemImage(item, fallbackAlt) {
+      if (Array.isArray(item.images) && item.images.length > 0) {
+        const validImages = item.images.filter(img => img && img.url && img.url.trim() !== "");
+        if (validImages.length > 0) {
+          let gridClass = "space-y-1.5";
+          if (validImages.length >= 3) {
+            gridClass = "grid grid-cols-1 sm:grid-cols-3 gap-3";
+          } else if (validImages.length === 2) {
+            gridClass = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+          }
+          const figuresHtml = validImages.map((img, idx) => {
+            const captionText = img.caption ? img.caption.trim() : "";
+            const altText = escapeAttr(captionText || `${fallbackAlt} ${idx + 1}`);
+            return `
+              <figure class="space-y-1.5">
+                <div class="rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
+                  <img
+                    src="${escapeAttr(img.url)}"
+                    alt="${altText}"
+                    loading="lazy"
+                    class="w-full h-auto object-contain mx-auto"
+                    onerror="this.closest('figure').classList.add('hidden')"
+                  >
+                </div>
+                ${captionText ? `<figcaption class="text-xs text-slate-400 text-center">${captionText}</figcaption>` : ""}
+              </figure>
+            `;
+          }).join("");
+
+          return `<div class="mt-3 ${gridClass}">${figuresHtml}</div>`;
+        }
+      }
+
+      const hasUrl = item.imgUrl && item.imgUrl.trim() !== "";
+      const hasCaption = item.imgCaption && item.imgCaption.trim() !== "";
+
+      if (hasUrl) {
+        const altText = escapeAttr(hasCaption ? item.imgCaption : fallbackAlt);
+        return `
+          <figure class="mt-3 space-y-1.5">
+            <div class="rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
+              <img
+                src="${escapeAttr(item.imgUrl)}"
+                alt="${altText}"
+                loading="lazy"
+                class="w-full max-h-[380px] object-contain mx-auto"
+                onerror="this.closest('figure').classList.add('hidden')"
+              >
+            </div>
+            ${hasCaption ? `<figcaption class="text-xs text-slate-400 text-center">${item.imgCaption}</figcaption>` : ""}
+          </figure>
+        `;
+      }
+
+      // imgUrl が空で imgCaption だけ入っている場合は下書き枠として表示
+      if (hasCaption) {
+        return `
+          <div class="mt-3 aspect-video w-full rounded-lg bg-slate-900/90 border border-dashed border-slate-700/80 flex items-center justify-center p-4 text-center">
+            <span class="text-xs text-slate-500">${item.imgCaption}</span>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    // =========================================================
+    // 1. 作品カード一覧の描画処理
+    // =========================================================
+    function renderProjects(filter = "ALL") {
+      if (!worksGrid) return;
+
+      const filtered = filter === "ALL"
+        ? PROJECTS
+        : PROJECTS.filter(project => project.tags.includes(filter));
+
+      if (filtered.length === 0) {
+        worksGrid.innerHTML = `
+          <div class="col-span-full py-12 text-center rounded-2xl bg-[#131824] border border-slate-800 text-slate-400 text-sm">
+            該当する作品はまだ登録されていません。
+          </div>
+        `;
+        return;
+      }
+
+      worksGrid.innerHTML = filtered.map(project => {
+        const plainTitle = stripHtmlBreaks(project.title);
+        const tagsHtml = project.tags.map(tag => `
+          <span class="px-2.5 py-0.5 rounded-md bg-slate-800/90 border border-slate-700/70 text-[11px] font-medium text-slate-300">
+            ${tag}
+          </span>
+        `).join("");
+
+        // サムネイル画像が指定されている場合は画像を表示、未指定ならスタイリッシュなダミー表示
+        const thumbnailHtml = project.thumbnailImg
+          ? `<img src="${escapeAttr(project.thumbnailImg)}" alt="${escapeAttr(plainTitle)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'">`
+          : `<div class="w-full h-full bg-gradient-to-br ${project.themeGradient} flex flex-col items-center justify-center p-6 text-center group-hover:scale-105 transition-transform duration-500">
+               <span class="px-2.5 py-1 rounded-full bg-black/40 border border-white/15 text-[10px] font-bold tracking-widest text-accent mb-3">
+                 ${project.accentBadge}
+               </span>
+               <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white/90">${project.title}</span>
+               <span class="text-[11px] text-slate-400 mt-2">16:9 Thumbnail / GIF</span>
+             </div>`;
+
+        return `
+          <article
+            class="project-card group cursor-pointer rounded-2xl bg-[#131824] border border-slate-800 hover:border-accent/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/5 flex flex-col"
+            data-id="${project.id}"
+            tabindex="0"
+            role="button"
+            aria-label="${escapeAttr(plainTitle)}の詳細を見る"
+          >
+            <!-- 16:9 サムネイル領域 -->
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-900 border-b border-slate-800/80">
+              ${thumbnailHtml}
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3.5 py-1.5 rounded-full bg-slate-950/85 border border-accent/60 text-xs font-bold text-white backdrop-blur-sm">
+                  詳細を見る →
+                </span>
+              </div>
+            </div>
+
+            <!-- テキスト領域 -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${tagsHtml}
+              </div>
+              <h3 class="text-lg font-extrabold text-white group-hover:text-accent transition-colors mb-1.5">
+                ${project.title}
+              </h3>
+              <p class="text-slate-400 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-4 flex-1">
+                ${project.catchphrase}
+              </p>
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                <span>${project.engine}</span>
+                <span class="text-accent font-semibold group-hover:translate-x-0.5 transition-transform">詳細 →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // 生成したカードにクリック・キーボードイベントを付与
+      document.querySelectorAll(".project-card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    // =========================================================
+    // 2. フィルターボタンの制御
+    // =========================================================
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+
+        // ボタンのアクティブ見た目を切り替え
+        filterButtons.forEach(b => {
+          const isActive = b.dataset.filter === currentFilter;
+          b.className = isActive
+            ? "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-accent text-slate-950"
+            : "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white";
+        });
+
+        renderProjects(currentFilter);
+      });
+    });
+
+    // =========================================================
+    // 3. 詳細モーダルの開閉とメディア描画
+    // =========================================================
+    function renderMedia(project) {
+      const container = document.getElementById("modal-media-container");
+      if (!container) return;
+
+      const plainTitle = stripHtmlBreaks(project.title);
+
+      // YouTube埋め込みURL（https://www.youtube.com/embed/...）や動画・GIFが設定されている場合
+      if (project.mediaUrl) {
+        if (project.mediaUrl.includes("youtube.com/embed")) {
+          container.innerHTML = `
+            <iframe
+              src="${escapeAttr(project.mediaUrl)}"
+              title="${escapeAttr(plainTitle)} プレイ動画"
+              class="w-full h-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          `;
+        } else {
+          container.innerHTML = `
+            <img src="${escapeAttr(project.mediaUrl)}" alt="${escapeAttr(plainTitle)} プレイ画面" class="w-full h-full object-cover">
+          `;
+        }
+        return;
+      }
+
+      // メディア未設定時のプレースホルダー表示
+      container.innerHTML = `
+        <div class="w-full h-full bg-gradient-to-br ${project.themeGradient} flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-14 h-14 rounded-full bg-black/50 border border-accent/60 flex items-center justify-center text-accent mb-4 shadow-lg">
+            <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <p class="text-white font-bold text-base sm:text-lg mb-1">${plainTitle} — プレイ動画 / GIF枠</p>
+          <p class="text-slate-400 text-xs sm:text-sm max-w-md">
+            PROJECTS データの <code class="px-1.5 py-0.5 rounded bg-black/40 text-accent">mediaUrl</code> に YouTube 埋め込みURLや GIF のパスを入れるとここに表示されます。
+          </p>
+        </div>
+      `;
+    }
+
+    function openModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project || !modal) return;
+
+      document.getElementById("modal-title").innerHTML = project.title;
+      document.getElementById("modal-catchphrase").textContent = project.catchphrase;
+      document.getElementById("modal-period").textContent = project.period;
+      document.getElementById("modal-engine").textContent = project.engine;
+      document.getElementById("modal-role").textContent = project.role;
+      document.getElementById("modal-description").textContent = project.description;
+
+      // タグ一覧
+      document.getElementById("modal-tags").innerHTML = project.tags.map(tag => `
+        <span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300">
+          ${tag}
+        </span>
+      `).join("");
+
+      // 外部リンクボタンの表示制御
+      const playLink = document.getElementById("modal-play-url");
+      const githubLink = document.getElementById("modal-github-url");
+
+      if (project.playUrl) {
+        playLink.href = project.playUrl;
+        playLink.classList.remove("hidden");
+      } else {
+        playLink.classList.add("hidden");
+      }
+
+      if (project.githubUrl) {
+        githubLink.href = project.githubUrl;
+        githubLink.classList.remove("hidden");
+      } else {
+        githubLink.classList.add("hidden");
+      }
+
+      // プレイ動画・GIF枠の描画
+      renderMedia(project);
+
+      // 工夫した点・こだわった点の描画（空項目と未指定の画像は非表示）
+      const validHighlights = (project.highlights || []).filter(
+        item => (item.title && item.title.trim() !== "") || (item.detail && item.detail.trim() !== "")
+      );
+      document.getElementById("modal-highlights").innerHTML = validHighlights.map(item => `
+        <div class="p-4 sm:p-5 rounded-xl bg-[#0c1018] border border-slate-800/90 space-y-2.5">
+          <h5 class="text-sm sm:text-base font-bold text-white">${item.title}</h5>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${item.detail}</p>
+          ${renderItemImage(item, item.title)}
+        </div>
+      `).join("");
+
+      // プログラム設計・技術面のポイントの描画（未入力の場合はセクションごと非表示）
+      const techSection = document.getElementById("modal-tech-section");
+      const techPointsEl = document.getElementById("modal-tech-points");
+      if (techSection && techPointsEl) {
+        const validTechPoints = (project.techPoints || []).filter(
+          item => (item.title && item.title.trim() !== "") || (item.detail && item.detail.trim() !== "")
+        );
+        if (validTechPoints.length > 0) {
+          techPointsEl.innerHTML = validTechPoints.map(item => {
+            const keywordsHtml = (item.keywords && item.keywords.length > 0)
+              ? `<div class="flex flex-wrap gap-1.5 mb-2">${item.keywords.map(kw => `
+                  <span class="px-2 py-0.5 rounded bg-accent/10 border border-accent/30 text-[11px] font-mono text-accent">${kw}</span>
+                `).join("")}</div>`
+              : "";
+            return `
+              <div class="p-4 sm:p-5 rounded-xl bg-[#0c1018] border border-slate-800/90 border-l-2 border-l-accent space-y-2">
+                ${keywordsHtml}
+                <h5 class="text-sm sm:text-base font-bold text-white">${item.title}</h5>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed whitespace-pre-line">${item.detail}</p>
+                ${renderItemImage(item, item.title)}
+              </div>
+            `;
+          }).join("");
+          techSection.classList.remove("hidden");
+        } else {
+          techSection.classList.add("hidden");
+        }
+      }
+
+      // 制作の感想・振り返りの描画（未入力の場合はセクションごと非表示）
+      const reflectionSection = document.getElementById("modal-reflection-section");
+      const reflectionEl = document.getElementById("modal-reflection");
+      if (reflectionSection && reflectionEl) {
+        if (project.reflection && project.reflection.trim() !== "") {
+          reflectionEl.textContent = project.reflection;
+          reflectionSection.classList.remove("hidden");
+        } else {
+          reflectionSection.classList.add("hidden");
+        }
+      }
+
+      // モーダルを表示して背景スクロールを固定
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      // 再生中の動画があれば停止させるためにコンテナをクリア
+      const container = document.getElementById("modal-media-container");
+      if (container) container.innerHTML = "";
+    }
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    // =========================================================
+    // 4. スマホ用ハンバーガーメニュー制御
+    // =========================================================
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+        });
+      });
+    }
+
+    // =========================================================
+    // 5. メールアドレスのワンクリックコピー＆トースト通知
+    // =========================================================
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2500);
+    }
+
+    if (copyEmailBtn && contactEmailEl) {
+      copyEmailBtn.addEventListener("click", () => {
+        const emailText = contactEmailEl.textContent.trim();
+        try {
+          // iFrame内でも安定して動作するよう textarea + execCommand を使用
+          const tempInput = document.createElement("textarea");
+          tempInput.value = emailText;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast("メールアドレスをコピーしました！");
+        } catch (err) {
+          showToast("コピーに失敗しました。手動で選択してください。");
+        }
+      });
+    }
+
+    // 初期表示の実行
+    renderProjects("ALL");
+  </script>
+</body>
+</html>
